@@ -127,8 +127,17 @@
       "steps": [
         {
           "execArgs": [
-            "ts-node",
-            "--project",
+            "tsc",
+            "--noEmit",
+            "-p",
+            "projenrc/tsconfig.json"
+          ],
+          "name": "typecheck"
+        },
+        {
+          "execArgs": [
+            "tsx",
+            "--tsconfig",
             "projenrc/tsconfig.json",
             ".projenrc.ts"
           ]
@@ -178,7 +187,7 @@
       "description": "Install project dependencies and update lockfile (non-frozen)",
       "steps": [
         {
-          "exec": "yarn install --check-files"
+          "exec": "npm install"
         }
       ]
     },
@@ -187,7 +196,7 @@
       "description": "Install project dependencies using frozen lockfile",
       "steps": [
         {
-          "exec": "yarn install --check-files --frozen-lockfile"
+          "exec": "npm ci"
         }
       ]
     },
@@ -283,7 +292,10 @@
             "--passWithNoTests",
             "--updateSnapshot"
           ],
-          "receiveArgs": true
+          "receiveArgs": true,
+          "env": {
+            "NODE_OPTIONS": "--experimental-vm-modules"
+          }
         },
         {
           "spawn": "eslint"
@@ -298,7 +310,10 @@
           "execArgs": [
             "jest",
             "--watch"
-          ]
+          ],
+          "env": {
+            "NODE_OPTIONS": "--experimental-vm-modules"
+          }
         }
       ]
     },
@@ -329,22 +344,22 @@
         {
           "execArgs": [
             "npx",
-            "npm-check-updates@20",
+            "npm-check-updates@22",
             "--upgrade",
             "--target=minor",
             "--peer",
             "--no-deprecated",
             "--dep=prod,dev,optional",
-            "--filter=@jsii/spec,@types/jest,eslint-import-resolver-typescript,eslint-plugin-import,jest,mrpj,projen,ts-jest,ts-node"
+            "--filter=@jsii/spec,@types/jest,eslint-import-resolver-typescript,eslint-plugin-import,jest,mrpj,projen,ts-jest,tsx"
           ]
         },
         {
-          "exec": "yarn install --check-files"
+          "exec": "npm install"
         },
         {
           "execArgs": [
-            "yarn",
-            "upgrade",
+            "npm",
+            "update",
             "@jsii/spec",
             "@stylistic/eslint-plugin",
             "@types/jest",
@@ -361,7 +376,7 @@
             "mrpj",
             "projen",
             "ts-jest",
-            "ts-node",
+            "tsx",
             "typescript"
           ]
         },

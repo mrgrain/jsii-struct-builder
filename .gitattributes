@@ -12,7 +12,7 @@
 /.github/workflows/self-mutation.yml linguist-generated
 /.github/workflows/upgrade-main.yml linguist-generated
 /.gitignore linguist-generated
-/.mergify.yml linguist-generated
+/.kodiak.toml linguist-generated
 /.node-version linguist-generated
 /.npmignore linguist-generated
 /.nvmrc linguist-generated
@@ -26,8 +26,8 @@
 /images/wordmark-light.svg linguist-generated
 /images/wordmark.svg linguist-generated
 /LICENSE linguist-generated
+/package-lock.json linguist-generated
 /package.json linguist-generated
 /projenrc/tsconfig.json linguist-generated linguist-language=JSON-with-Comments
 /test/tsconfig.json linguist-generated linguist-language=JSON-with-Comments
 /tsconfig.json linguist-generated linguist-language=JSON-with-Comments
-/yarn.lock linguist-generated

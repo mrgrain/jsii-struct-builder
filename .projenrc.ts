@@ -1,4 +1,5 @@
 import { TypeScriptProject, logo } from 'mrpj';
+
 const project = new TypeScriptProject({
   repo: 'mrgrain/jsii-struct-builder',
   description: 'Build jsii structs with ease',
@@ -9,6 +10,7 @@ const project = new TypeScriptProject({
   // Release & Automation
   release: true,
   automationAppName: 'projen-builder',
+  workflowNodeVersion: 'lts/-1',
 
   // Dependencies
   deps: ['@jsii/spec'],
@@ -22,6 +24,9 @@ const project = new TypeScriptProject({
     compilerOptions: {
       lib: ['es2022'],
     },
+  },
+  jestOptions: {
+    experimentalVmModules: true,
   },
 
   // Marketing
