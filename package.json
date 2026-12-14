@@ -48,7 +48,7 @@
     "mrpj": "^0.4.0",
     "projen": "^0.105.35",
     "ts-jest": "^29",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "6.0.x"
   },
   "peerDependencies": {
