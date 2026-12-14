@@ -46,7 +46,7 @@
     "jest": "^30",
     "jest-junit": "^17",
     "mrpj": "^0.4.0",
-    "projen": "^0.105.26",
+    "projen": "^0.105.35",
     "ts-jest": "^29",
     "tsx": "^4.23.15",
     "typescript": "6.0.x"

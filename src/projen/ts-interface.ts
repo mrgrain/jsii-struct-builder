@@ -19,10 +19,13 @@ export class TypeScriptInterfaceFile extends TextFile {
     spec: InterfaceType,
     options: TypeScriptInterfaceFileOptions = {},
   ) {
-    super(project, filePath, options);
+    super(project, filePath, {
+      marker: true,
+      markerCommentPrefix: '//',
+      ...options,
+    });
 
     const renderer = new TypeScriptRenderer(options);
-    this.addLine(`// ${this.marker}`);
     this.addLine(renderer.renderStructSpec(spec));
   }
 }
