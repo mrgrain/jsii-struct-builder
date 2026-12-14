@@ -6,6 +6,7 @@ import type {
   Property,
 } from '@jsii/spec';
 import {
+  ALL_SPEC_FEATURES,
   loadAssemblyFromPath,
   TypeKind,
 } from '@jsii/spec';
@@ -23,7 +24,7 @@ function loadAssemblyByName(asm: string): Assembly {
 }
 
 function loadAssemblyFromDirectory(asm: string, dir: string): Assembly {
-  const assembly = loadAssemblyFromPath(dir, false, ['intersection-types', 'class-covariant-overrides']);
+  const assembly = loadAssemblyFromPath(dir, false, [...ALL_SPEC_FEATURES]);
   if (assembly.name !== asm) {
     throw `jsii assembly ${asm} not found in ${join(dir, DOT_JSII)}, got: ${assembly.name}`;
   }
