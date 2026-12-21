@@ -349,8 +349,8 @@
             "--target=minor",
             "--peer",
             "--no-deprecated",
-            "--dep=prod,dev,optional",
-            "--filter=@jsii/spec,@types/jest,eslint-import-resolver-typescript,eslint-plugin-import,jest,mrpj,projen,ts-jest,tsx"
+            "--dep=prod,optional",
+            "--filter=@jsii/spec"
           ]
         },
         {
@@ -360,7 +360,43 @@
           "execArgs": [
             "npm",
             "update",
-            "@jsii/spec",
+            "@jsii/spec"
+          ]
+        },
+        {
+          "exec": "npx projen"
+        },
+        {
+          "spawn": "post-upgrade"
+        }
+      ]
+    },
+    "upgrade-dev-deps": {
+      "name": "upgrade-dev-deps",
+      "description": "upgrade dev dependencies",
+      "env": {
+        "CI": "0"
+      },
+      "steps": [
+        {
+          "execArgs": [
+            "npx",
+            "npm-check-updates@22",
+            "--upgrade",
+            "--target=minor",
+            "--peer",
+            "--no-deprecated",
+            "--dep=dev",
+            "--filter=@types/jest,eslint-import-resolver-typescript,eslint-plugin-import,jest,mrpj,projen,ts-jest,tsx"
+          ]
+        },
+        {
+          "exec": "npm install"
+        },
+        {
+          "execArgs": [
+            "npm",
+            "update",
             "@stylistic/eslint-plugin",
             "@types/jest",
             "@types/node",

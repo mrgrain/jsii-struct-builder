@@ -5,7 +5,6 @@
 !/.projen/files.json
 !/.kodiak.toml
 !/.github/workflows/pull-request-lint.yml
-!/.github/workflows/auto-approve.yml
 !/package.json
 !/LICENSE
 !/.npmignore
@@ -40,7 +39,6 @@ junit.xml
 /dist/changelog.md
 /dist/version.txt
 !/.github/workflows/release.yml
-!/.github/workflows/upgrade-main.yml
 !/.github/pull_request_template.md
 !/test/
 !/tsconfig.json
@@ -50,6 +48,8 @@ junit.xml
 /dist/
 !/.eslintrc.json
 !/projenrc/tsconfig.json
+!/.vscode/extensions.json
+!/.vscode/settings.json
 !/images/logo.svg
 !/images/wordmark.svg
 !/images/wordmark-dark.svg
@@ -57,4 +57,6 @@ junit.xml
 !/images/wordmark-dynamic.svg
 !/.nvmrc
 !/.node-version
+!/.github/workflows/upgrade-main.yml
+!/.github/workflows/upgrade-dev-deps-main.yml
 !/.projenrc.ts

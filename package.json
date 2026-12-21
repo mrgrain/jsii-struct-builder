@@ -3,7 +3,7 @@
   "description": "Build jsii structs with ease",
   "repository": {
     "type": "git",
-    "url": "git@github.com:mrgrain/jsii-struct-builder.git"
+    "url": "https://github.com/mrgrain/jsii-struct-builder.git"
   },
   "scripts": {
     "build": "projen build",
@@ -24,6 +24,7 @@
     "test:watch": "projen test:watch",
     "unbump": "projen unbump",
     "upgrade": "projen upgrade",
+    "upgrade-dev-deps": "projen upgrade-dev-deps",
     "watch": "projen watch",
     "projen": "projen"
   },
@@ -45,8 +46,8 @@
     "eslint-plugin-import": "^2.32.0",
     "jest": "^30",
     "jest-junit": "^17",
-    "mrpj": "^0.4.0",
-    "projen": "^0.105.35",
+    "mrpj": "^0.8.7",
+    "projen": "^0.105.42",
     "ts-jest": "^29",
     "tsx": "^4.23.16",
     "typescript": "6.0.x"
@@ -55,7 +56,7 @@
     "projen": "x.x.x"
   },
   "dependencies": {
-    "@jsii/spec": "^1.143.0"
+    "@jsii/spec": "^1.500.0"
   },
   "engines": {
     "node": ">=18"

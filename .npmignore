@@ -3,6 +3,8 @@
 projenrc
 .gitattributes
 .kodiak.toml
+/CONTRIBUTING.md
+/SECURITY.md
 /.projen/
 /test-reports/
 junit.xml

@@ -4,7 +4,7 @@ name: upgrade-main
 on:
   workflow_dispatch: {}
   schedule:
-    - cron: 0 0 * * 1
+    - cron: 0 5 * * 1
 jobs:
   upgrade:
     name: Upgrade
@@ -23,7 +23,7 @@ jobs:
         id: setup_node_js
         uses: actions/setup-node@v7.2.0
         with:
-          node-version: lts/-1
+          node-version: 24.x
           package-manager-cache: false
       - name: Install dependencies
         id: install_dependencies
@@ -55,17 +55,11 @@ jobs:
     environment: automation
     if: ${{ needs.upgrade.outputs.patch_created }}
     steps:
-      - name: Check GitHub App credentials
-        id: check_github_app_credentials
-        env:
-          HAS_CLIENT_ID: ${{ secrets.PROJEN_APP_CLIENT_ID != '' }}
-        run: '[ "$HAS_CLIENT_ID" = "true" ] || echo "::warning title=GitHub App ID is deprecated::Add the App Client ID as the PROJEN_APP_CLIENT_ID secret."'
-        shell: bash
       - name: Generate token
         id: generate_token
         uses: actions/create-github-app-token@v3.4.0
         with:
-          client-id: ${{ secrets.PROJEN_APP_CLIENT_ID || secrets.PROJEN_APP_ID }}
+          client-id: ${{ secrets.PROJEN_APP_CLIENT_ID }}
           private-key: ${{ secrets.PROJEN_APP_PRIVATE_KEY }}
       - name: Checkout
         id: checkout
@@ -92,7 +86,7 @@ jobs:
         with:
           token: ${{ steps.generate_token.outputs.token }}
           commit-message: |-
-            chore(deps): upgrade dependencies
+            fix(deps): upgrade dependencies
 
             Upgrades project dependencies. See details in [workflow run].
 
@@ -102,7 +96,7 @@ jobs:
 
             *Automatically created by projen via the "upgrade-main" workflow*
           branch: github-actions/upgrade-main
-          title: "chore(deps): upgrade dependencies"
+          title: "fix(deps): upgrade dependencies"
           labels: auto-approve
           body: |-
             Upgrades project dependencies. See details in [workflow run].
