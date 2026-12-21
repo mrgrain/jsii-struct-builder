@@ -223,9 +223,20 @@
       "error",
       "never"
     ],
-    "@typescript-eslint/consistent-type-imports": "error"
+    "@typescript-eslint/consistent-type-imports": "error",
+    "no-console": "error"
   },
   "overrides": [
+    {
+      "files": [
+        "test/**",
+        "projenrc/**",
+        ".projenrc.ts"
+      ],
+      "rules": {
+        "no-console": "off"
+      }
+    },
     {
       "files": [
         ".projenrc.ts"
